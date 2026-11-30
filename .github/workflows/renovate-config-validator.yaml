@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Shun Sakai
+#
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+name: Validate Renovate Configuration
+
+on:
+  pull_request:
+    paths:
+      - "renovate.json5"
+  push:
+    paths:
+      - "renovate.json5"
+  workflow_dispatch:
+
+jobs:
+  renovate:
+    name: Validate Renovate Configuration
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run renovate-config-validator
+        uses: suzuki-shunsuke/github-action-renovate-config-validator@1e1604219a6b38ae9a10aff42a28a3656322c31a # v2.4.1
