@@ -1,0 +1,22 @@
+// SPDX-FileCopyrightText: 2026 Shun Sakai
+//
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigests",
+    "schedule:weekly",
+    ":configMigration",
+  ],
+  minimumReleaseAge: "7 days",
+  cargo: {
+    extends: [":maintainLockFilesWeekly"],
+    rangeStrategy: "bump",
+  },
+  npm: {
+    extends: [":maintainLockFilesWeekly"],
+  },
+}

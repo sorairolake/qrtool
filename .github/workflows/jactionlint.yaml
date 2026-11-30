@@ -23,10 +23,11 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Run linter
-        uses: docker://ghcr.io/jdx/jactionlint:latest
+        uses: jdx/jactionlint@1342457921f4894b882889c5beaa42ff39d417e4 # v2.7.0
         with:
-          args: --verbose --format github --profile correctness
+          profile: correctness
+          args: --verbose

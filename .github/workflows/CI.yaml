@@ -151,4 +151,4 @@ jobs:
         with:
           node-version: 26
       - name: Run formatter in check mode
-        run: npx prettier -c "**.{hbs,json,md,yaml,yml}"
+        run: npx prettier -c "**.{hbs,json,json5,md,yaml,yml}"
