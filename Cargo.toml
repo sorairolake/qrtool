@@ -61,7 +61,7 @@ anstyle = { version = "1.0.14", default-features = false, optional = true }
 anstyle-lossy = { version = "1.1.5", optional = true }
 anstyle-yansi = { version = "2.0.4", optional = true }
 anyhow = "1.0.105"
-clap = { version = "4.6.9", features = ["derive", "wrap_help"] }
+clap = { version = "4.6.10", features = ["derive", "wrap_help"] }
 clap_complete = "4.6.12"
 clap_complete_nushell = "4.6.3"
 csscolorparser = "0.9.2"
