@@ -10,7 +10,7 @@ use anstyle_lossy::palette::Palette;
 use csscolorparser::Color;
 use image::{Rgba, RgbaImage};
 use qrcode2::{
-    MicroVersion, NormalVersion, QrCode, RectMicroVersion, Version,
+    QrCode, Version,
     bits::Bits,
     render::{eps, pic, svg, unicode::Dense1x2},
 };
@@ -25,12 +25,11 @@ use crate::{
 /// Sets the version.
 pub fn set_version(version: &[u8], variant: &Variant) -> qrcode2::Result<Version> {
     match variant {
-        Variant::Normal => NormalVersion::try_from(version[0]).map(Version::Normal),
-        Variant::Micro => MicroVersion::try_from(version[0]).map(Version::Micro),
-        Variant::Rmqr => {
-            RectMicroVersion::try_from((version[0], version.get(1).copied().unwrap_or_default()))
-                .map(Version::RectMicro)
-        }
+        Variant::Normal => version[0].try_into().map(Version::Normal),
+        Variant::Micro => version[0].try_into().map(Version::Micro),
+        Variant::Rmqr => (version[0], version.get(1).copied().unwrap_or_default())
+            .try_into()
+            .map(Version::RectMicro),
     }
 }
 
@@ -278,7 +277,7 @@ impl Extractor for QrCode {
 
 #[cfg(test)]
 mod tests {
-    use qrcode2::EcLevel;
+    use qrcode2::{EcLevel, MicroVersion, NormalVersion, RectMicroVersion};
 
     use super::*;
     use crate::cli::Ecc;
