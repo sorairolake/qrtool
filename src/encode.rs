@@ -10,7 +10,7 @@ use anstyle_lossy::palette::Palette;
 use csscolorparser::Color;
 use image::{Rgba, RgbaImage};
 use qrcode2::{
-    MicroVersion, NormalVersion, QrCode, RectMicroVersion, Version,
+    QrCode, Version,
     bits::Bits,
     render::{eps, pic, svg, unicode::Dense1x2},
 };
@@ -277,7 +277,7 @@ impl Extractor for QrCode {
 
 #[cfg(test)]
 mod tests {
-    use qrcode2::EcLevel;
+    use qrcode2::{EcLevel, MicroVersion, NormalVersion, RectMicroVersion};
 
     use super::*;
     use crate::cli::Ecc;
