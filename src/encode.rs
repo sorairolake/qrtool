@@ -25,12 +25,11 @@ use crate::{
 /// Sets the version.
 pub fn set_version(version: &[u8], variant: &Variant) -> qrcode2::Result<Version> {
     match variant {
-        Variant::Normal => NormalVersion::try_from(version[0]).map(Version::Normal),
-        Variant::Micro => MicroVersion::try_from(version[0]).map(Version::Micro),
-        Variant::Rmqr => {
-            RectMicroVersion::try_from((version[0], version.get(1).copied().unwrap_or_default()))
-                .map(Version::RectMicro)
-        }
+        Variant::Normal => version[0].try_into().map(Version::Normal),
+        Variant::Micro => version[0].try_into().map(Version::Micro),
+        Variant::Rmqr => (version[0], version.get(1).copied().unwrap_or_default())
+            .try_into()
+            .map(Version::RectMicro),
     }
 }
 
