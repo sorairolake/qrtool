@@ -96,9 +96,9 @@ dependencies = [
 
 [[package]]
 name = "anstyle-yansi"
-version = "2.0.4"
+version = "2.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2c0760606cbc1036330ba026bfcb843a7228a711a5fb516d327fea49b5927cea"
+checksum = "b50a067d3198da285f3837a0385edec7fc6169160d96c8e80a8f3d8a4a8a2111"
 dependencies = [
  "anstyle",
  "yansi",
