@@ -59,7 +59,7 @@ output-as-ansi = [
 [dependencies]
 anstyle = { version = "1.0.15", default-features = false, optional = true }
 anstyle-lossy = { version = "1.1.5", optional = true }
-anstyle-yansi = { version = "2.0.4", optional = true }
+anstyle-yansi = { version = "2.0.5", optional = true }
 anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive", "wrap_help"] }
 clap_complete = "4.6.12"
