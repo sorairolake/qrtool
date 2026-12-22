@@ -9,7 +9,7 @@ use image::{DynamicImage, RgbaImage};
 #[cfg(feature = "decode-from-svg")]
 use resvg::{
     tiny_skia::{Pixmap, Transform},
-    usvg::{Options, Tree},
+    usvg::{Options, Resolvers, Tree},
 };
 use rqrr::{BitGrid, DeQRError, Grid, MetaData};
 
@@ -21,7 +21,8 @@ type DecodedBytes = (MetaData, Vec<u8>);
 #[cfg(feature = "decode-from-svg")]
 pub fn from_svg(data: impl AsRef<[u8]>) -> anyhow::Result<DynamicImage> {
     let opt = Options::default();
-    let tree = Tree::from_data(data.as_ref(), &opt)?;
+    let resolvers = Resolvers::default();
+    let tree = Tree::from_data(data.as_ref(), &opt, &resolvers)?;
 
     let pixmap_size = tree.size().to_int_size();
     let mut pixmap = Pixmap::new(pixmap_size.width(), pixmap_size.height())

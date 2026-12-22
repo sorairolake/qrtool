@@ -83,7 +83,7 @@ features = ["parallel", "zopfli"]
 optional = true
 
 [dependencies.resvg]
-version = "0.50.0"
+version = "0.51.0"
 default-features = false
 features = ["svgz"]
 optional = true
