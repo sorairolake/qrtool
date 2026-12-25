@@ -20,6 +20,7 @@ jobs:
     outputs:
       version: ${{ steps.get_version.outputs.version }}
       version_without_v: ${{ steps.get_version_without_v.outputs.version-without-v }}
+    timeout-minutes: 30
     steps:
       - name: Get version
         id: get_version
@@ -32,6 +33,7 @@ jobs:
     name: Build
     needs: get-version
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       matrix:
         target:
@@ -132,6 +134,7 @@ jobs:
       - get-version
       - build
     runs-on: ubuntu-26.04
+    timeout-minutes: 30
     steps:
       - name: Download artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
