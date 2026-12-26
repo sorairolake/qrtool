@@ -12,6 +12,23 @@
     ":configMigration",
   ],
   minimumReleaseAge: "7 days",
+  packageRules: [
+    {
+      matchUpdateTypes: ["patch"],
+      matchCurrentVersion: "/^v?0/",
+      automerge: true,
+    },
+    {
+      matchUpdateTypes: ["minor", "patch"],
+      matchCurrentVersion: "!/^v?0/",
+      automerge: true,
+    },
+    {
+      matchUpdateTypes: ["lockFileMaintenance"],
+      automerge: true,
+    },
+  ],
+  platformAutomerge: true,
   cargo: {
     extends: [":maintainLockFilesWeekly"],
     rangeStrategy: "bump",
